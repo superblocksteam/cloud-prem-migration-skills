@@ -1,13 +1,13 @@
 ---
 name: cloud-to-cloud-prem-app-migration
 description: >-
-  Migrate a Superblocks application from Superblocks Cloud (SaaS) to a Cloud Prem
-  (self-hosted) instance using the Superblocks CLI (pull from Cloud, then upload to
+  Migrate a Prod AI application from Prod AI Cloud (SaaS) to a Cloud Prem
+  (self-hosted) instance using the Prod AI CLI (pull from Cloud, then upload to
   Cloud Prem via either `superblocks upload` or `superblocks dev --upload-first`;
   the two commands sometimes fail to render the app on first try, so the skill's
   recovery is to fall back to the OTHER command and refresh — see §7. For
   `dev --upload-first` the user must run `npm install` in the app directory first
-  if there's a package.json), plus two Superblocks MCP servers (Cloud vs Cloud
+  if there's a package.json), plus two Prod AI MCP servers (Cloud vs Cloud
   Prem) for integration discovery, mapping, and optional creation of missing
   integrations on Cloud Prem (placeholders + user credential update). Confirm the
   Cloud Prem template app type matches the Cloud source BEFORE upload — by
@@ -21,23 +21,23 @@ description: >-
 
 # Cloud → Cloud Prem application migration
 
-This workflow moves **application code** (APIs, pages, workflows on disk) from a **Superblocks Cloud** org to a **Cloud Prem** org. Integration IDs are **organization-scoped UUIDs**; **each** Cloud UUID still referenced in YAML must **eventually** be replaced with the matching Cloud Prem org’s integration id for that step to run correctly on Cloud Prem (you may **`superblocks upload`** incrementally while work remains — see **§6** / **§7**). **Remapping is done one Cloud integration UUID at a time:** for each UUID, agree the single **`cloud_uuid` → `cloud_prem_uuid`** pairing with the user (or create on Cloud Prem per **§5c**), **rewrite the app files for that UUID immediately**, then move to the next. The user does **not** need to supply or approve a **full mapping table** up front. The **target empty app on Cloud Prem** must be the same **app type** as the Cloud app you pulled — determined by the **on-disk directory layout** of the pulled source (see **§3a**, which explains why `application_mode` from `get_application_structure` cannot be trusted for this). A mismatched template type is a hard blocker until the user recreates the Cloud Prem app as the correct type.
+This workflow moves **application code** (APIs, pages, workflows on disk) from a **Prod AI Cloud** org to a **Cloud Prem** org. Integration IDs are **organization-scoped UUIDs**; **each** Cloud UUID still referenced in YAML must **eventually** be replaced with the matching Cloud Prem org’s integration id for that step to run correctly on Cloud Prem (you may **`superblocks upload`** incrementally while work remains — see **§6** / **§7**). **Remapping is done one Cloud integration UUID at a time:** for each UUID, agree the single **`cloud_uuid` → `cloud_prem_uuid`** pairing with the user (or create on Cloud Prem per **§5c**), **rewrite the app files for that UUID immediately**, then move to the next. The user does **not** need to supply or approve a **full mapping table** up front. The **target empty app on Cloud Prem** must be the same **app type** as the Cloud app you pulled — determined by the **on-disk directory layout** of the pulled source (see **§3a**, which explains why `application_mode` from `get_application_structure` cannot be trusted for this). A mismatched template type is a hard blocker until the user recreates the Cloud Prem app as the correct type.
 
 When a Cloud integration used by the app **does not yet exist** on Cloud Prem, the agent may **create** it on Cloud Prem using MCP with **placeholder** secrets/configuration, **remap** the new Cloud Prem integration id into the app, then direct the user to **replace placeholders with real credentials** in the Cloud Prem UI — but only under the **strict per-integration confirmation rules** in **§5c** below.
 
 ## Prerequisites
 
-- [Superblocks CLI](https://www.npmjs.com/package/@superblocksteam/cli): `npm install -g @superblocksteam/cli`
-- **Two** Superblocks MCP servers configured in your AI client (Claude Code's `.mcp.json` at the repo root, or Cursor's `~/.cursor/mcp.json`; see repo `README.md` → "Configure two MCP servers"). Each entry is a **remote MCP** — a `url` pointing at the deployment's hosted endpoint (`https://<host>/mcp`) plus a `headers.Authorization` Bearer token issued in that deployment. Two entries total: one for **Cloud (SaaS)**, one for **Cloud Prem** (`<company>.superblocks.com`).
+- [Prod AI CLI](https://www.npmjs.com/package/@superblocksteam/cli): `npm install -g @superblocksteam/cli`
+- **Two** Prod AI MCP servers configured in your AI client (Claude Code's `.mcp.json` at the repo root, or Cursor's `~/.cursor/mcp.json`; see repo `README.md` → "Configure two MCP servers"). Each entry is a **remote MCP** — a `url` pointing at the deployment's hosted endpoint (`https://<host>/mcp`) plus a `headers.Authorization` Bearer token issued in that deployment. Two entries total: one for **Cloud (SaaS)**, one for **Cloud Prem** (`<company>.superblocks.com`).
 - Convention for server names in this skill: **`superblocks-cloud`** and **`superblocks-cloud-prem`**. If the user's MCP config uses different keys, follow **their** names and map: Cloud SaaS → Cloud MCP; Cloud Prem host → Cloud Prem MCP.
 
 ## MCP routing (critical)
 
-Superblocks MCP tools still require a **`base_url`** argument. **Choose the MCP server that matches that origin’s auth:**
+Prod AI MCP tools still require a **`base_url`** argument. **Choose the MCP server that matches that origin’s auth:**
 
 | Target | Example `base_url` | Call tools from |
 |--------|--------------------|-----------------|
-| Superblocks Cloud (SaaS) | `https://app.superblocks.com/` (or regional SaaS URL) | **Cloud** MCP (e.g. `superblocks-cloud`) |
+| Prod AI Cloud (SaaS) | `https://app.superblocks.com/` (or regional SaaS URL) | **Cloud** MCP (e.g. `superblocks-cloud`) |
 | Cloud Prem | `https://<company>.superblocks.com/` | **Cloud Prem** MCP (e.g. `superblocks-cloud-prem`) |
 
 Do **not** call Cloud Prem `base_url` tools on the Cloud MCP (or the reverse): each entry is bound to a single deployment via its `url` + Bearer token, and tokens are not interchangeable.
@@ -86,7 +86,7 @@ If the user only has **one** MCP server, they may rely on `~/.superblocks/mcp-au
 
 ### 3a) Confirm the Cloud Prem target is the right app type (blocking)
 
-Superblocks has two application types — **2.0 / Application** (classic) and **3.0 / Fullstack App** — and they use **different on-disk code layouts**. The empty target app on Cloud Prem must be created as the type that matches the Cloud source, or `superblocks upload` will fail.
+Prod AI has two application types — **2.0 / Application** (classic) and **3.0 / Fullstack App** — and they use **different on-disk code layouts**. The empty target app on Cloud Prem must be created as the type that matches the Cloud source, or `superblocks upload` will fail.
 
 > ⚠️ **Do not** read **`application_mode`** from **`get_application_structure`** to make this determination. It currently returns **`2.0`** for **both** classic Applications and Fullstack Apps, so it cannot distinguish the two. The reliable signal is the **directory layout** of the source you just pulled in §2.
 
@@ -281,7 +281,7 @@ This migration flow uses **`superblocks upload`** (one-shot push) or **`superblo
 
 4. **Smoke test.** Run a few APIs / workflows that hit integrations to confirm everything is wired up. If a runtime error shows up here, that's normally an integration-credential issue (§5c placeholders not yet replaced) rather than an upload-state issue.
 
-5. **Clark:** Tell the user to open **Clark** (the Superblocks in-product assistant) while running the app and **ask Clark to debug and fix** runtime issues, API errors, UI breakages, and integration failures (for example after swapping integration ids or before real credentials are in place). Clark is the primary loop for fixing app behavior post-migration; this agent (Claude Code) complements that by editing repo files and re-running the upload command as needed.
+5. **Clark:** Tell the user to open **Clark** (the Prod AI in-product assistant) while running the app and **ask Clark to debug and fix** runtime issues, API errors, UI breakages, and integration failures (for example after swapping integration ids or before real credentials are in place). Clark is the primary loop for fixing app behavior post-migration; this agent (Claude Code) complements that by editing repo files and re-running the upload command as needed.
 
 6. **Iterating after the migration upload.** Once steps 3–5 are healthy, the user can switch to their normal dev loop. The A↔B fallback is specific to the **first post-migration upload**; once the app renders cleanly on Cloud Prem, ongoing edits + `superblocks dev` typically don't hit the same render issue.
 

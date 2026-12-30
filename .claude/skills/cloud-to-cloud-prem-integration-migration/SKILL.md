@@ -1,9 +1,9 @@
 ---
 name: cloud-to-cloud-prem-integration-migration
 description: >-
-  Migrate Superblocks integrations (data source connections, plugin instances) from
-  Superblocks Cloud to Cloud Prem **independently of any applications**. Uses two
-  Superblocks MCP servers (Cloud + Cloud Prem) — list_integrations on both sides to
+  Migrate Prod AI integrations (data source connections, plugin instances) from
+  Prod AI Cloud to Cloud Prem **independently of any applications**. Uses two
+  Prod AI MCP servers (Cloud + Cloud Prem) — list_integrations on both sides to
   compute a gap, then writes a selection CSV at
   migration-artifacts/cloud-prem-integration-gap-selection.csv (same migrate_to_cloud_prem
   column convention as the Phase 1 user/group/membership CSVs). The user chooses ALL or
@@ -19,7 +19,7 @@ description: >-
 
 # Cloud → Cloud Prem integration migration (Phase 2, integrations only)
 
-This skill walks the user through migrating Superblocks **integrations** (data sources, plugin connections, secrets references) from Superblocks Cloud to Cloud Prem **without** touching any application code. Use it when:
+This skill walks the user through migrating Prod AI **integrations** (data sources, plugin connections, secrets references) from Prod AI Cloud to Cloud Prem **without** touching any application code. Use it when:
 
 - The customer wants integrations ready on Cloud Prem before any apps reference them (e.g. to test connectivity, share with admins for credential review).
 - The customer has integrations that no application currently uses but they still want them on Cloud Prem.
@@ -29,7 +29,7 @@ For the app-driven case (an app's YAML references integration UUIDs that need to
 
 ## Prerequisites
 
-- **Two Superblocks MCP servers** configured in your AI client (Claude Code's `.mcp.json` at the repo root, or Cursor's `~/.cursor/mcp.json`; see repo `README.md` → "Configure two Cursor MCP servers"). One process authenticated to **Cloud (SaaS)**, one to **Cloud Prem** (`<company>.superblocks.com`).
+- **Two Prod AI MCP servers** configured in your AI client (Claude Code's `.mcp.json` at the repo root, or Cursor's `~/.cursor/mcp.json`; see repo `README.md` → "Configure two Cursor MCP servers"). One process authenticated to **Cloud (SaaS)**, one to **Cloud Prem** (`<company>.superblocks.com`).
 - Convention for server names in this skill: **`superblocks-cloud`** and **`superblocks-cloud-prem`**. If the user's MCP config uses different keys, follow **their** names and map: Cloud SaaS → Cloud MCP; Cloud Prem host → Cloud Prem MCP.
 - The user **must** have credentials handy (in their password manager / vault) for any integration they want migrated — placeholder secrets get rejected by most data sources at runtime, so they'll need to replace them in the Cloud Prem UI immediately after.
 
@@ -39,7 +39,7 @@ Every MCP tool call requires a **`base_url`** argument. Choose the MCP server th
 
 | Target | Example `base_url` | Call tools from |
 |--------|--------------------|-----------------|
-| Superblocks Cloud (SaaS) | `https://app.superblocks.com/` (or regional SaaS URL) | **Cloud** MCP (e.g. `superblocks-cloud`) |
+| Prod AI Cloud (SaaS) | `https://app.superblocks.com/` (or regional SaaS URL) | **Cloud** MCP (e.g. `superblocks-cloud`) |
 | Cloud Prem | `https://<company>.superblocks.com/` | **Cloud Prem** MCP (e.g. `superblocks-cloud-prem`) |
 
 Do **not** call Cloud Prem `base_url` tools on the Cloud MCP (or the reverse): each server process only has credentials for one `superblocksBaseUrl` in its `SUPERBLOCKS_AUTH_FILE`.
@@ -159,7 +159,7 @@ On the **Cloud** MCP, call **`get_integration`** for this Cloud UUID. Read **onl
 
 **Do not** copy any field that holds a credential value — passwords, API keys, OAuth tokens, private keys, AWS secret keys, anything in a `secret` / `password` / `token` / `key` shaped field. If `get_integration` returns those values, ignore them; they go in the placeholder bucket below.
 
-If `get_integration` requires extra docs to understand the plugin's required fields, check the public Superblocks plugin docs (https://docs.superblocks.com/integrations/) — do not infer from Cloud responses.
+If `get_integration` requires extra docs to understand the plugin's required fields, check the public Prod AI plugin docs (https://docs.superblocks.com/integrations/) — do not infer from Cloud responses.
 
 #### 5c. Build the placeholder payload
 

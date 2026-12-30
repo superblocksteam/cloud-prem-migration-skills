@@ -78,7 +78,7 @@ python3 scripts/scim_bulk_add_group_members.py --dry-run --row-filter all
 python3 scripts/scim_bulk_add_group_members.py --dry-run
 ```
 
-The script lists Cloud Prem users + groups once at startup and resolves every email + display name from those listings (no per-row SCIM `filter=` queries — Superblocks SCIM filter support is inconsistent and was the source of false "no group" / "no user" errors before).
+The script lists Cloud Prem users + groups once at startup and resolves every email + display name from those listings (no per-row SCIM `filter=` queries — Prod AI SCIM filter support is inconsistent and was the source of false "no group" / "no user" errors before).
 
 Surface the cache totals (`cached N users, M groups`), the `would PATCH /Groups/{id}` lines, and the `summary` line:
 

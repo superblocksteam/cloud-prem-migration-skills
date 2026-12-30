@@ -5,7 +5,9 @@ alwaysApply: true
 
 # Cloud Prem wording (terminology)
 
-In **all user-facing text** you author for this repository—README, skills, `.mdc` rules, comments in migration docs, commit messages, and chat replies—refer to the self-hosted Superblocks enterprise deployment by its full name: **Cloud Prem**.
+Use **Prod AI** in prose. Keep `superblocks` unchanged in commands and identifiers.
+
+In **all user-facing text** you author for this repository—README, skills, `.mdc` rules, comments in migration docs, commit messages, and chat replies—refer to the self-hosted Prod AI enterprise deployment by its full name: **Cloud Prem**.
 
 **Do not** shorten "Cloud Prem" to **"Prem"** in prose. Avoid phrases like "on Prem", "to Prem", "vs Prem", "from Prem", "Prem SCIM", "Prem MCP", "Prem deployment", or "Cloud vs Prem" when the meaning is the Cloud Prem product or host.
 

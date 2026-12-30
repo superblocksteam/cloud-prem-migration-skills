@@ -17,7 +17,7 @@ description: >-
 
 # Cloud → Cloud Prem users and groups migration (Phase 1)
 
-This skill aligns **who exists in the organization** — users, groups, and group memberships — between **Superblocks Cloud** and **Cloud Prem**, entirely via the SCIM 2.0 scripts under `scripts/`. **No MCP tools are used in this phase.** Your job as the agent is to guide the user through running the scripts in the correct order, reviewing the CSVs they produce, and verifying the result.
+This skill aligns **who exists in the organization** — users, groups, and group memberships — between **Prod AI Cloud** and **Cloud Prem**, entirely via the SCIM 2.0 scripts under `scripts/`. **No MCP tools are used in this phase.** Your job as the agent is to guide the user through running the scripts in the correct order, reviewing the CSVs they produce, and verifying the result.
 
 Resource access (apps, integrations, folders, workflows, jobs, knowledge, etc.) is **not** in scope here — that is Phase 3 ([cloud-to-cloud-prem-permissions-migration](../cloud-to-cloud-prem-permissions-migration/SKILL.md)) and runs after Phase 2 ([cloud-to-cloud-prem-app-migration](../cloud-to-cloud-prem-app-migration/SKILL.md)).
 

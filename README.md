@@ -1,6 +1,6 @@
 # Cloud → Cloud Prem migrations
 
-End-to-end workflow for moving an organization from **Superblocks Cloud** (SaaS) to **Cloud Prem** (self-hosted). This repo gives you:
+End-to-end workflow for moving an organization from **Prod AI Cloud** (SaaS) to **Cloud Prem** (self-hosted). This repo gives you:
 
 - **Phase 1 — Users & Groups:** Python scripts that talk to SCIM 2.0 on both deployments. You run them directly from this repo (no AI client required) — or, if you'd rather have an AI agent run them for you, attach the matching Agent Skill (master skill for end-to-end Phase 1, or a narrower per-operation skill: users / groups / memberships).
 - **Phase 2 — Applications & Integrations:** an Agent Skill that walks you through `superblocks pull`, integration UUID remapping, and `superblocks upload`.
@@ -55,15 +55,15 @@ Phases 2 and 3 are operated through Agent chat by attaching the matching skill (
 # Python 3.10+ (stdlib only — no pip install required for the SCIM scripts)
 python3 --version
 
-# Superblocks CLI (needed for Phase 2)
+# Prod AI CLI (needed for Phase 2)
 npm install -g @superblocksteam/cli
 ```
 
 ### 2. Get your Organization SCIM tokens
 
-The SCIM scripts use Organization access tokens issued in each deployment's **org settings** (SCIM/org-admin capable). See [Superblocks SCIM docs](https://docs-legacy.superblocks.com/administration/security/scim/).
+The SCIM scripts use Organization access tokens issued in each deployment's **org settings** (SCIM/org-admin capable). See [Prod AI SCIM docs](https://docs-legacy.superblocks.com/administration/security/scim/).
 
-- Issue one token in your **Superblocks Cloud** org settings.
+- Issue one token in your **Prod AI Cloud** org settings.
 - Issue a separate token in your **Cloud Prem** org settings.
 
 These are different from your CLI session token and from any MCP server bearer — both of which will return HTTP 401 on `/scim/v2`.
@@ -73,12 +73,12 @@ These are different from your CLI session token and from any MCP server bearer �
 At the repo root, copy the template below and fill in real values. The file is gitignored.
 
 ```env
-# Superblocks Cloud (SaaS) - source environment
+# Prod AI Cloud (SaaS) - source environment
 SUPERBLOCKS_CLOUD_BASE_URL=https://app.superblocks.com
 SUPERBLOCKS_CLOUD_AUTH_FILE=$HOME/.superblocks/profiles/cloud/auth.json
 SUPERBLOCKS_SCIM_TOKEN_CLOUD=<paste-cloud-org-scim-token>
 
-# Superblocks Cloud Prem - target environment
+# Prod AI Cloud Prem - target environment
 SUPERBLOCKS_CLOUD_PREM_BASE_URL=https://<your-tenant>.superblocks.com
 SUPERBLOCKS_CLOUD_PREM_AUTH_FILE=$HOME/.superblocks/profiles/cloud_prem/auth.json
 SUPERBLOCKS_SCIM_TOKEN_CLOUD_PREM=<paste-cloud-prem-org-scim-token>
@@ -106,7 +106,7 @@ sb_auth_profile list   # sanity check
 
 ### 5. Configure two MCP servers (needed for Phases 2 and 3)
 
-Add **two** entries to your AI client's MCP config — `~/.cursor/mcp.json` for Cursor, `.mcp.json` at the repo root for Claude Code. Each entry points at a Superblocks deployment's hosted MCP endpoint (`<base-url>/mcp`) and carries a Bearer token issued by that deployment:
+Add **two** entries to your AI client's MCP config — `~/.cursor/mcp.json` for Cursor, `.mcp.json` at the repo root for Claude Code. Each entry points at a Prod AI deployment's hosted MCP endpoint (`<base-url>/mcp`) and carries a Bearer token issued by that deployment:
 
 ```json
 {
@@ -127,7 +127,7 @@ Add **two** entries to your AI client's MCP config — `~/.cursor/mcp.json` for 
 }
 ```
 
-**Get the tokens** by issuing a personal API access token in each Superblocks deployment's user settings — one for Cloud (use against `app.superblocks.com`, or your regional SaaS URL), one for Cloud Prem (use against `<your-tenant>.superblocks.com`). The tokens are per-deployment and **not** interchangeable.
+**Get the tokens** by issuing a personal API access token in each Prod AI deployment's user settings — one for Cloud (use against `app.superblocks.com`, or your regional SaaS URL), one for Cloud Prem (use against `<your-tenant>.superblocks.com`). The tokens are per-deployment and **not** interchangeable.
 
 **Do not commit `mcp.json`** — it contains Bearer tokens. The repo's `.gitignore` doesn't cover Cursor's `~/.cursor/mcp.json` (it lives outside the repo), but Claude Code's `.mcp.json` at the repo root **must** be added to your user-level gitignore (e.g., `~/.config/git/ignore`) or committed only after redacting tokens.
 
@@ -271,7 +271,7 @@ Capture the post-provisioning gap CSVs (or the SCIM IDs they expose) — Phase 3
 
 ## Phase 2 — Applications & Integrations (Agent skill)
 
-This phase uses the Superblocks CLI to pull and upload application code, and **two** Superblocks MCP servers (Cloud + Cloud Prem) to discover, map, and create integrations. Make sure Phase 1 is done and Steps 4 + 5 of [One-time setup](#one-time-setup) are complete.
+This phase uses the Prod AI CLI to pull and upload application code, and **two** Prod AI MCP servers (Cloud + Cloud Prem) to discover, map, and create integrations. Make sure Phase 1 is done and Steps 4 + 5 of [One-time setup](#one-time-setup) are complete.
 
 You have a choice between two paths through Phase 2. Both end with apps running on Cloud Prem against real integrations; they differ in whether you stage integrations upfront or migrate them on-demand as apps reference them.
 
