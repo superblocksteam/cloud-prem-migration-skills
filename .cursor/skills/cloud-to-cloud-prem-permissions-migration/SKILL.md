@@ -2,8 +2,8 @@
 name: cloud-to-cloud-prem-permissions-migration
 description: >-
   Reconciles resource-level RBAC on Cloud Prem (applications, integrations, folders, workflows,
-  jobs, and related org resources) with access that existed in Superblocks Cloud, using the two
-  Superblocks MCP servers. Assumes users and groups already exist on Cloud Prem and that target apps and
+  jobs, and related org resources) with access that existed in Prod AI Cloud, using the two
+  Prod AI MCP servers. Assumes users and groups already exist on Cloud Prem and that target apps and
   integrations have been migrated. Uses get_application_access, list_rbac_assignments, and
   grant_resource_access / update_resource_access / revoke_resource_access with Cloud Prem principal_id
   and Cloud Prem resource IDs only. Use after cloud-to-cloud-prem-users-groups-migration and
@@ -14,7 +14,7 @@ disable-model-invocation: true
 
 # Cloud → Cloud Prem permissions (resource access) migration
 
-This workflow configures **what users and groups can do** on **Cloud Prem** org resources—primarily **applications** and **integrations**, and as needed **folders**, **workflows**, **jobs**, **knowledge**, and other RBAC-backed resources—so it matches what they had in **Superblocks Cloud**.
+This workflow configures **what users and groups can do** on **Cloud Prem** org resources—primarily **applications** and **integrations**, and as needed **folders**, **workflows**, **jobs**, **knowledge**, and other RBAC-backed resources—so it matches what they had in **Prod AI Cloud**.
 
 **Prerequisites**
 
@@ -31,7 +31,7 @@ This workflow configures **what users and groups can do** on **Cloud Prem** org 
 
 | Environment | Example `base_url` | MCP server process |
 |-------------|-------------------|---------------------|
-| Superblocks Cloud (SaaS) | `https://app.superblocks.com/` (or regional SaaS URL) | **Cloud** MCP |
+| Prod AI Cloud (SaaS) | `https://app.superblocks.com/` (or regional SaaS URL) | **Cloud** MCP |
 | Cloud Prem | `https://<company>.superblocks.com/` | **Cloud Prem** MCP |
 
 Each MCP process is authenticated to **one** `superblocksBaseUrl`. Pass the matching `base_url` on every tool call and invoke the tool from the **matching** server. If the user's MCP config (`.mcp.json` for Claude Code, `~/.cursor/mcp.json` for Cursor) uses different `mcpServers` keys, follow **their** names.
