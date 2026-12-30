@@ -6,6 +6,8 @@ which AI tool the user is driving the migration with.
 
 ## Cloud Prem wording (terminology)
 
+Use **Prod AI** in prose. Keep `superblocks` unchanged in commands and identifiers.
+
 In **all user-facing text** you author for this repository — README, skills, comments in
 migration docs, commit messages, and chat replies — refer to the self-hosted Prod AI
 enterprise deployment by its full name: **Cloud Prem**.
