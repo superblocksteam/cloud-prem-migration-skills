@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Create Superblocks org groups in bulk via SCIM 2.0 (POST /Groups).
+Create Prod AI org groups in bulk via SCIM 2.0 (POST /Groups).
 
 Input CSV columns (header row required):
-  display_name   — required; Superblocks group display name
+  display_name   — required; Prod AI group display name
 
 Use after Cloud Prem user inventory and the group gap CSV from
 export_cloud_prem_group_gap_csv.py, with a Cloud Prem SCIM token

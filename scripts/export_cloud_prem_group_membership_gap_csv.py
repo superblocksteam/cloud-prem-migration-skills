@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build a CSV of Superblocks Cloud group memberships that are MISSING on Cloud Prem,
+Build a CSV of Prod AI Cloud group memberships that are MISSING on Cloud Prem,
 filtered to user/group pairs where BOTH endpoints already exist on Cloud Prem
 (i.e. you've already migrated the users and groups but not yet wired up memberships).
 
