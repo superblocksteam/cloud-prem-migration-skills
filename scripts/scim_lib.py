@@ -365,13 +365,13 @@ def add_scim_dotenv_cli_args(ap: argparse.ArgumentParser) -> None:
         type=Path,
         default=None,
         metavar="PATH",
-        help="Load Superblocks shared config (SCIM tokens, base URLs, auth-file paths) from "
+        help="Load Prod AI shared config (SCIM tokens, base URLs, auth-file paths) from "
         "this .env file. If omitted, tries ./.env then repository .env.",
     )
     ap.add_argument(
         "--no-dotenv",
         action="store_true",
-        help="Do not load Superblocks shared config from .env files.",
+        help="Do not load Prod AI shared config from .env files.",
     )
 
 
@@ -459,7 +459,7 @@ def read_token(
         "Missing SCIM bearer token for /scim/v2: pass --token or --token-file, or set one of: "
         f"{listed}, "
         "or define them in a .env file (./.env or repository .env, or pass --dotenv PATH). "
-        "Create an Organization access token in Superblocks org settings (SCIM-capable); "
+        "Create an Organization access token in Prod AI org settings (SCIM-capable); "
         "do not use the MCP server Bearer or expect CLI auth.json to work. "
         f"See {_SCIM_TOKEN_README}"
     )

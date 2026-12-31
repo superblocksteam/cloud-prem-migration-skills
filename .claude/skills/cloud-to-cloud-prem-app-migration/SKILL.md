@@ -14,7 +14,7 @@ description: >-
   inspecting the pulled source directory's on-disk layout (3.0 / Fullstack App has
   a client/server split; 2.0 / Application does not). Do NOT rely on
   application_mode from get_application_structure for this check — it returns 2.0
-  for both types. Use Clark in-app to debug after dev. Use when moving apps between SaaS
+  for both types. Use the Prod AI Agent to debug after dev. Use when moving apps between SaaS
   and enterprise domains, remapping integration UUIDs one at a time (no upfront
   full mapping table), or onboarding a customer from Cloud to Cloud Prem.
 ---
@@ -227,7 +227,7 @@ Apply file edits **one `cloud_uuid` → `cloud_prem_uuid` pair at a time**, when
 
 You may **`superblocks upload`** after each integration is remapped or after several — whatever fits the user’s workflow — as long as **§3** rebinding is correct and the CLI accepts the operation. Remaining unremapped Cloud UUIDs in files will keep failing against Cloud Prem until addressed.
 
-## 7) Upload to Cloud Prem, then debug with Clark
+## 7) Upload to Cloud Prem, then debug with the Prod AI Agent
 
 This migration flow uses **`superblocks upload`** (one-shot push) or **`superblocks dev --upload-first`** (upload + local dev server) rather than **`superblocks push`** (git-backed commit flow). Direct the user to one of the two upload commands; either is acceptable, with the fallback pattern below.
 
@@ -281,16 +281,16 @@ This migration flow uses **`superblocks upload`** (one-shot push) or **`superblo
 
 4. **Smoke test.** Run a few APIs / workflows that hit integrations to confirm everything is wired up. If a runtime error shows up here, that's normally an integration-credential issue (§5c placeholders not yet replaced) rather than an upload-state issue.
 
-5. **Clark:** Tell the user to open **Clark** (the Prod AI in-product assistant) while running the app and **ask Clark to debug and fix** runtime issues, API errors, UI breakages, and integration failures (for example after swapping integration ids or before real credentials are in place). Clark is the primary loop for fixing app behavior post-migration; this agent (Claude Code) complements that by editing repo files and re-running the upload command as needed.
+5. **Debug in the app.** Tell the user to open the **Prod AI Agent** while running the app and ask it to debug and fix runtime issues, API errors, UI breakages, and integration failures (for example after swapping integration ids or before real credentials are in place). Use the Prod AI Agent first for post-migration issues; this migration assistant can edit repo files and re-run the upload command as needed.
 
 6. **Iterating after the migration upload.** Once steps 3–5 are healthy, the user can switch to their normal dev loop. The A↔B fallback is specific to the **first post-migration upload**; once the app renders cleanly on Cloud Prem, ongoing edits + `superblocks dev` typically don't hit the same render issue.
 
-For teams that **require** git commits and branch-based deploys, `superblocks push` may still apply outside this skill; this skill's default handoff is **upload → render check (A↔B fallback if needed) → smoke test → Clark**.
+For teams that **require** git commits and branch-based deploys, `superblocks push` may still apply outside this skill; this skill's default handoff is **upload → render check (A↔B fallback if needed) → smoke test → Prod AI Agent**.
 
 ## 8) Post-migration checks
 
 - In the Cloud Prem UI: open the app, run a few APIs / workflows that hit integrations. If the app stops rendering after a code change, re-run your chosen upload command from §7 — if that doesn't recover, try the **alternate** command (the A↔B fallback in §7 step 3) before reaching for deeper debugging.
-- **Clark:** encourage the user to keep using **Clark** to chase down remaining defects until the app behaves as expected on Cloud Prem.
+- **Prod AI Agent:** encourage the user to keep debugging with the agent until the app behaves as expected on Cloud Prem.
 - **Integrations:** confirm the user has **replaced placeholder credentials** on Cloud Prem for every integration that was **`create_integration`**’d during migration (**§5c**); failures here often look like auth or connection errors at runtime.
 - On the **Cloud Prem** MCP: **`get_application_summary`** / **`get_application_structure`** with the Cloud Prem `base_url` can confirm the app exists and surface its tree. (Do **not** use `application_mode` from that response as a type check — see §3a.)
 

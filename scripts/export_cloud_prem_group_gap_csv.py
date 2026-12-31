@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Build a CSV of Superblocks Cloud org groups with no matching group on Cloud Prem
+Build a CSV of Prod AI Cloud org groups with no matching group on Cloud Prem
 (case-insensitive displayName), for SCIM POST /Groups on Cloud Prem.
 
 Uses SCIM 2.0 GET /Groups (paginated) on each deployment. Each host needs an organization
-SCIM bearer token from Superblocks org settings — never the MCP server Bearer or CLI
+SCIM bearer token from Prod AI org settings — never the MCP server Bearer or CLI
 auth.json session token. Tokens, base URLs, and auth-file paths are normally loaded from
 the shared repository .env (see README.md "Shared .env (single source of config)").
 

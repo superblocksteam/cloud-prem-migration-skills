@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Build a CSV of Superblocks Cloud org users with no matching user on Cloud Prem
+Build a CSV of Prod AI Cloud org users with no matching user on Cloud Prem
 (case-insensitive email), with an empty column for marking who to migrate.
 Deactivated users (SCIM active=false) are omitted to match the users/groups skill.
 
 Uses SCIM 2.0 GET /Users (paginated) on each deployment. Each host needs an organization
-SCIM bearer token from Superblocks org settings — never the MCP server Bearer or CLI
+SCIM bearer token from Prod AI org settings — never the MCP server Bearer or CLI
 auth.json session token. Tokens, base URLs, and auth-file paths are normally loaded from
 the shared repository .env (see README.md "Shared .env (single source of config)").
 

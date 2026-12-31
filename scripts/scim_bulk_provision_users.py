@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Create Superblocks org users in bulk via SCIM 2.0 (POST /Users).
+Create Prod AI org users in bulk via SCIM 2.0 (POST /Users).
 
 Typical flow with cloud-to-cloud-prem-users-groups-migration:
   1) Build user + group gap CSVs (scripts/export_cloud_prem_user_gap_csv.py and
@@ -217,7 +217,7 @@ def main() -> None:
             scim_role = default_scim_role
         if not scim_role:
             print(
-                f"warn\t{email}\tno org role in CSV; Superblocks will use the org default role "
+                f"warn\t{email}\tno org role in CSV; Prod AI will use the org default role "
                 f"(set cloud_org_role or --default-org-role)",
                 file=sys.stderr,
             )

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Add users to Superblocks groups via SCIM PATCH /Groups/{id} (members).
+Add users to Prod AI groups via SCIM PATCH /Groups/{id} (members).
 
 Pairs with scripts/export_cloud_prem_group_membership_gap_csv.py — the gap CSV produced
 there is the recommended input. Rows are processed in order; users must already exist

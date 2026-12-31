@@ -128,7 +128,7 @@ sb_auth_profile() {
   env_file=$(_sb_auth_profile_env_file)
 
   if [ "$name" = "list" ] || [ "$name" = "ls" ]; then
-    echo "Superblocks CLI auth profiles"
+    echo "Prod AI CLI auth profiles"
     if [ -n "$env_file" ]; then
       echo "shared .env: $env_file"
     else
